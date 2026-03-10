@@ -1,0 +1,223 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.8s ease;
+            overflow-x: auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-top-left-radius: 15px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 15px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Checkbox styling */
+        .promoted-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+            transition: all 0.2s ease;
+        }
+
+        .promoted-checkbox:hover {
+            transform: scale(1.1);
+        }
+
+        td:last-child {
+            text-align: center;
+        }
+
+        /* Add border between columns */
+        td:not(:last-child) {
+            border-right: 1px solid #edf2f7;
+        }
+
+        /* Table header with separator */
+        th:not(:last-child) {
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .table-container {
+                padding: 1.5rem;
+            }
+
+            th {
+                padding: 1rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            td {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .table-container {
+                padding: 1rem;
+                border-radius: 20px;
+            }
+
+            th {
+                padding: 0.8rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .promoted-checkbox {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Custom scrollbar for table container */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(145deg, #1a202c 0%, #2d3748 100%);
+            }
+
+            .table-container {
+                background: rgba(26, 32, 44, 0.95);
+            }
+
+            td {
+                color: #e2e8f0;
+                border-bottom-color: #4a5568;
+            }
+
+            td:not(:last-child) {
+                border-right-color: #4a5568;
+            }
+
+            tbody tr:hover {
+                background: #2d3748;
+            }
+
+            .table-container::-webkit-scrollbar-track {
+                background: #2d3748;
+            }
+        }
+
+        /* Add icons or indicators for better UX */
+        .country-flag {
+            margin-right: 6px;
+            font-size: 1.1rem;
+        }
+
+        /* Optional: Add status indicator for promoted */
+        .promoted-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .promoted-indicator.checked {
+            background: #48bb78;
+            box-shadow: 0 0 10px #48bb78;
+        }
+
+        .promoted-indicator.unchecked {
+            background: #cbd5e0;
+        }
